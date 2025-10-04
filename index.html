@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Música con Ojos</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/teachablemachine@latest/dist/teachablemachine.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎵 Control de Música Latina con Ojos</h1>
+            <p>👁️ Ojos abiertos = MÚSICA ON (Vallenato, Reggaeton, Salsa) | 😴 Ojos cerrados = MÚSICA OFF</p>
+        </header>
+
+        <div class="main-content">
+            <div class="camera-section">
+                <div class="video-container">
+                    <video id="video" autoplay muted playsinline></video>
+                    <div class="overlay">
+                        <div class="status-indicator" id="statusIndicator">
+                            <div class="eye-status" id="eyeStatus">👁️ Detectando...</div>
+                            <div class="music-status" id="musicStatus">🎵 Música: Pausada</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="controls">
+                    <button id="startBtn" class="btn btn-primary">Iniciar Cámara</button>
+                    <button id="stopBtn" class="btn btn-secondary" disabled>Detener Cámara</button>
+                </div>
+            </div>
+
+            <div class="music-section">
+                <div class="music-player">
+                    <div class="track-info">
+                        <h3 id="trackTitle">🎵 Música Latina Cargada</h3>
+                        <p id="trackArtist">Vallenato, Reggaeton y Salsa</p>
+                    </div>
+                    
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress" id="progress"></div>
+                        </div>
+                        <div class="time-info">
+                            <span id="currentTime">0:00</span>
+                            <span id="duration">0:00</span>
+                        </div>
+                    </div>
+
+                    <div class="player-controls">
+                        <button id="prevBtn" class="btn btn-icon">⏮️</button>
+                        <button id="playPauseBtn" class="btn btn-icon btn-large">▶️</button>
+                        <button id="nextBtn" class="btn btn-icon">⏭️</button>
+                    </div>
+
+                    <div class="volume-control">
+                        <label for="volumeSlider">🔊 Volumen:</label>
+                        <input type="range" id="volumeSlider" min="0" max="100" value="50">
+                        <span id="volumeValue">50%</span>
+                    </div>
+
+                    <div class="playlist">
+                        <h4>🎶 Lista de Música Latina</h4>
+                        <div class="genre-tabs">
+                            <button class="genre-tab active" data-genre="all">Todos</button>
+                            <button class="genre-tab" data-genre="vallenato">🎵 Vallenato</button>
+                            <button class="genre-tab" data-genre="reggaeton">🔥 Reggaeton</button>
+                            <button class="genre-tab" data-genre="salsa">🎺 Salsa</button>
+                        </div>
+                        <input type="file" id="fileInput" accept="audio/*" multiple>
+                        <button id="addMusicBtn" class="btn btn-secondary">Agregar Más Música</button>
+                        <ul id="playlist" class="playlist-list"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-panel">
+            <h3>ℹ️ Instrucciones - Control de Música Latina</h3>
+            <ul>
+                <li>Haz clic en "Iniciar Cámara" para comenzar</li>
+                <li>Permite el acceso a la cámara cuando se solicite</li>
+                <li>Mira directamente a la cámara</li>
+                <li><strong>👁️ Ojos abiertos:</strong> MÚSICA ON - Se reproduce Vallenato, Reggaeton o Salsa</li>
+                <li><strong>😴 Ojos cerrados:</strong> MÚSICA OFF - Se pausa la música</li>
+                <li>Usa las pestañas para filtrar por género musical</li>
+                <li>Agrega más música latina usando "Agregar Más Música"</li>
+                <li><strong>Artistas incluidos:</strong> Carlos Vives, Silvestre, Peter Manjarrés, Rafa Pérez, J Balvin, Wisin y Yandel, Daddy Yankee, Yandel, Anuel AA, Marc Anthony, Celia Cruz, Héctor Lavoe, Willie Colón</li>
+            </ul>
+        </div>
+    </div>
+
+    <audio id="audioPlayer" preload="metadata"></audio>
+    <script src="script.js"></script>
+</body>
+</html>
